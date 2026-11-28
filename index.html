@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="paleta" content="pizarra">
+<title>La última llave</title>
+<style>
+/* PALETA:inicio — no editar a mano: paletas.py aplicar <nombre> <este archivo> */
+/* Paleta «pizarra» de la serie (paletas.py css pizarra) */
+:root{
+  color-scheme: light;
+  --fondo:#eef1f3; --superficie:#f8fafb; --borde:#cfd7dc; --grilla:#dde3e7; --texto:#121a20;
+  --texto2:#55636d; --texto3:#6f7d87; --acento:#8f5a00; --marca:#c98a00; --s1:#c98a00;
+  --s2:#1f5f8f; --s3:#c8382b; --s4:#14866b; --s5:#7a4fc0; --q1:#e3e9ee;
+  --q2:#b7c6d1; --q3:#8aa2b4; --q4:#557590; --q5:#2b4a63;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --fondo:#0f1418; --superficie:#172027; --borde:#2a3640; --grilla:#1d272f; --texto:#e8edf0;
+    --texto2:#93a1ab; --texto3:#73818b; --acento:#f2b134; --marca:#f2b134; --s1:#f2b134;
+    --s2:#7fb8e0; --s3:#ef5b4c; --s4:#4cc3a5; --s5:#b48ce6; --q1:#1d2a34;
+    --q2:#2b4252; --q3:#44647c; --q4:#6f93ad; --q5:#a9c8dc;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --fondo:#0f1418; --superficie:#172027; --borde:#2a3640; --grilla:#1d272f; --texto:#e8edf0;
+  --texto2:#93a1ab; --texto3:#73818b; --acento:#f2b134; --marca:#f2b134; --s1:#f2b134;
+  --s2:#7fb8e0; --s3:#ef5b4c; --s4:#4cc3a5; --s5:#b48ce6; --q1:#1d2a34;
+  --q2:#2b4252; --q3:#44647c; --q4:#6f93ad; --q5:#a9c8dc;
+}
+/* PALETA:fin */
+
+/* ---- Diseño fijo de la serie: no cambia entre proyectos ---- */
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);
+  font:17px/1.55 Georgia,"Times New Roman",serif;padding:0 16px}
+.hoja{max-width:860px;margin:0 auto;padding-block:40px 80px}
+h1,h2,h3,.sans{font-family:"Helvetica Neue",Arial,sans-serif}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.08;margin:0 0 .3em;letter-spacing:-.02em}
+.bajada{font-size:1.15rem;color:var(--texto2);margin:0 0 2rem}
+.firma{font:13px/1.4 "Helvetica Neue",Arial,sans-serif;color:var(--texto3);margin-bottom:2.5rem}
+.idea{font-size:clamp(1.25rem,3.2vw,1.6rem);line-height:1.4;border-left:4px solid var(--marca);
+  padding:.2em 0 .2em 1em;margin:0 0 3rem}
+.idea b{color:var(--acento)}
+h2{font-size:1.5rem;margin:3.5rem 0 .4rem;letter-spacing:-.01em}
+.pregunta{font:600 13px/1.2 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--texto3);margin-top:3.5rem}
+.pregunta + h2{margin-top:.4rem}
+.respuesta{font-size:1.2rem;font-weight:bold;margin:.2rem 0 1rem}
+p{margin:.6em 0}
+.tarjeta{background:var(--superficie);border:1px solid var(--borde);border-radius:10px;
+  padding:18px 18px 12px;margin:1.4rem 0}
+.tarjeta h3{font-size:15px;margin:0 0 2px}
+.nota{font:12.5px/1.4 "Helvetica Neue",Arial,sans-serif;color:var(--texto3);margin:8px 0 0}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font:13px "Helvetica Neue",Arial,sans-serif;
+  color:var(--texto2);margin:6px 0 4px}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.leyenda i.linea{height:3px;border-radius:0;vertical-align:3px;width:16px}
+.grafico{width:100%;overflow-x:auto}
+.grafico svg{display:block;width:100%;height:auto;font-family:"Helvetica Neue",Arial,sans-serif}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:1.2rem 0}
+.cifra{background:var(--superficie);border:1px solid var(--borde);border-radius:10px;padding:14px 16px}
+.cifra b{display:block;font:700 2rem/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;color:var(--marca)}
+.cifra span{font:13.5px/1.35 "Helvetica Neue",Arial,sans-serif;color:var(--texto2)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:680px){.dos{grid-template-columns:1fr}}
+.dos .tarjeta{margin:0}
+.lista{padding-left:1.2em}.lista li{margin:.35em 0}
+.ojo{background:var(--superficie);border:1px dashed var(--borde);border-radius:10px;padding:12px 16px;
+  font:14.5px/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--texto2)}
+.crono{list-style:none;padding:0;margin:1.2rem 0;border-left:2px solid var(--borde)}
+.crono li{position:relative;padding:0 0 1.1rem 1.2rem;font:14.5px/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--texto2)}
+.crono li::before{content:"";position:absolute;left:-7px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--marca);border:2px solid var(--fondo)}
+.crono b{color:var(--texto);font-weight:700}
+.crono .fecha{display:block;font-weight:700;color:var(--acento);font-size:13px;letter-spacing:.02em}
+.etq{display:inline-block;font:600 11px/1 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;
+  letter-spacing:.06em;padding:3px 7px;border-radius:4px;border:1px solid var(--borde);color:var(--texto3);margin-left:.3em;vertical-align:1px}
+.zona{stroke:var(--superficie);stroke-width:.6}
+.zona:hover{stroke:var(--texto);stroke-width:1.6}
+#tip{position:fixed;pointer-events:none;z-index:10;background:var(--texto);color:var(--fondo);
+  font:13px/1.35 "Helvetica Neue",Arial,sans-serif;padding:6px 9px;border-radius:6px;max-width:260px}
+details.tabla{margin:.6rem 0 0;font:13px "Helvetica Neue",Arial,sans-serif;color:var(--texto2)}
+details.tabla summary{cursor:pointer}
+table.datos{border-collapse:collapse;font:13.5px/1.4 "Helvetica Neue",Arial,sans-serif;width:100%;min-width:520px}
+table.datos th,table.datos td{padding:6px 8px;border-bottom:1px solid var(--borde);text-align:right}
+table.datos th:first-child,table.datos td:first-child{text-align:left}
+table.datos th{color:var(--texto2);font-weight:600}
+.pie{margin-top:4rem;border-top:1px solid var(--borde);padding-top:1rem;
+  font:13px/1.5 "Helvetica Neue",Arial,sans-serif;color:var(--texto3)}
+.pie a{word-break:break-word}
+a{color:var(--acento)}
+code.huella{font-size:11px;word-break:break-all;display:inline-block;min-width:16ch}
+table.verif td{vertical-align:top}
+pre.cmd{font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--superficie);border:1px solid var(--borde);border-radius:6px;padding:.7rem .9rem;overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<h1>La última llave</h1>
+<p class="bajada">Poder, dispositivos y por qué el software libre es necesario pero no alcanza.</p>
+<p class="firma">Mapa del delito · 28/11/2026 · Datos de: informes públicos, reportes de organismos de derechos humanos y fallos judiciales (ver fuentes al pie)</p>
+
+<p class="idea">WhatsApp cifra el <i>texto</i> de tus mensajes, pero el poder de estas plataformas nunca estuvo ahí: está en saber <b>con quién hablás, cuándo y qué te hace reaccionar</b>. Ese poder ya se usó para perfilar votantes, para lucrar con la angustia de adolescentes y —según Amnistía Internacional— para amplificar una matanza.</p>
+
+<div class="cifras">
+  <div class="cifra"><b>3.000 M</b><span>usuarios de WhatsApp en el mundo (Meta, 2025); en Argentina lo usa el 93,5 % de quienes tienen internet</span></div>
+  <div class="cifra"><b>US$ 5.000 M</b><span>multa de la FTC a Facebook por el caso Cambridge Analytica (2019): la mayor de la historia por violar la privacidad</span></div>
+  <div class="cifra"><b>29</b><span>estados de EE. UU. que llevaron a Meta a juicio en 2026 por diseñar sus apps para dañar a menores</span></div>
+  <div class="cifra"><b>2001</b><span>año en que, según Shoshana Zuboff, Google inauguró el «capitalismo de vigilancia» con AdWords</span></div>
+</div>
+
+<p class="pregunta">El modelo</p>
+<h2>No leen tu diario: venden tu conducta</h2>
+<p>El miedo intuitivo es «me leen los mensajes». Pero el negocio casi nunca necesita el <b>contenido</b>. Le alcanza con el <b>comportamiento</b>: qué tocás, dónde te detenés, qué te hace reaccionar, a qué hora y con quién. La investigadora de Harvard <b>Shoshana Zuboff</b> lo llamó <i>capitalismo de vigilancia</i>: tomar la experiencia humana privada como materia prima gratuita, convertirla en «productos de predicción» y venderlos en <i>mercados de futuros de comportamiento</i> —a anunciantes, aseguradoras y consultoras políticas como Cambridge Analytica—. El objetivo, en sus palabras, es «<i>automatizarnos</i>»: no sólo predecir lo que vas a hacer, sino <b>modificarlo a escala</b>. <span class="etq">Documentado</span></p>
+<p>En 2019, <b>Amnistía Internacional</b> fue más lejos en su informe <i>Surveillance Giants</i>: el modelo de negocio de Google y Facebook es «<i>intrínsecamente incompatible con el derecho a la privacidad</i>» y pone en riesgo la libertad de expresión. Su conclusión: «la era de la autorregulación en el sector tecnológico está llegando a su fin». <span class="etq">Documentado</span></p>
+
+<p class="pregunta">La evidencia</p>
+<h2>La manipulación, documentada</h2>
+<p>No es sospecha: hay documentos internos, filtraciones y fallos. Estos son los casos mejor probados.</p>
+
+<p><b>Los «Facebook Files» (2021).</b> La ex empleada <b>Frances Haugen</b> filtró investigaciones internas de la propia empresa. Entre ellas, estudios sobre el efecto de Instagram en adolescentes que la compañía conocía y no hizo públicos. Ante el Senado de EE. UU. declaró que Facebook «elige una y otra vez el lucro por encima de la seguridad». <span class="etq">Documentado</span></p>
+
+<div class="tarjeta">
+  <h3 class="sans">Lo que la propia Instagram sabía de sus usuarias adolescentes</h3>
+  <div class="leyenda"><span><i style="background:var(--s3)"></i>según investigación interna de Facebook filtrada por Haugen</span></div>
+  <div class="grafico" id="g-haugen"></div>
+  <p class="nota">Fuente: documentos internos de Facebook (2021), citados por NPR y el Senado de EE. UU. · Son respuestas de adolescentes mujeres en estudios propios de la empresa; algunos investigadores externos cuestionaron la metodología.</p>
+</div>
+
+<p><b>Myanmar y los rohingyá (informe de 2022).</b> Es la implicación más grave. Amnistía Internacional concluyó que los algoritmos de Facebook «<i>amplificaron y promovieron proactivamente</i>» el odio contra la minoría rohingyá, y que «contribuyeron sustancialmente» a las atrocidades del ejército birmano en 2017. La empresa, según el informe, sabía desde 2012 que sus sistemas basados en la interacción causaban daño real. No fue una plataforma neutral: el motor que maximiza la permanencia descubrió que el odio retiene. <span class="etq">Afirmado</span> <span class="nota" style="display:inline">(es la evaluación de Amnistía, no una sentencia judicial)</span></p>
+
+<p><b>Cambridge Analytica (2018).</b> La consultora accedió a los datos de decenas de millones de usuarios de Facebook para perfilar votantes. La FTC terminó multando a Facebook con <b>US$ 5.000 millones</b> —no por la elección en sí, sino por haber engañado a los usuarios sobre el control de sus datos—. Dos comisionados votaron en contra por considerarla demasiado baja frente a los casi US$ 56.000 millones de ingresos anuales de la empresa. <span class="etq">Probado</span></p>
+
+<p class="pregunta">La pregunta que hiciste</p>
+<h2>¿Qué fue de los juicios a las tecnológicas?</h2>
+<p>Resultado desparejo: las plataformas ganaron las batallas antimonopolio más grandes y vienen perdiendo —de a poco— las de daño a menores. El Estado tiene los registros y las causas; la voluntad de usarlos llega tarde.</p>
+
+<ul class="crono">
+  <li><span class="fecha">Julio 2019</span><b>FTC vs. Facebook</b> — Multa de US$ 5.000 millones por el caso Cambridge Analytica. La mayor por privacidad, pero criticada por chica. <span class="etq">Cerrado</span></li>
+  <li><span class="fecha">Agosto 2024</span><b>EE. UU. vs. Google (buscador)</b> — Un juez federal declaró a Google <b>monopolista ilegal</b> en búsquedas. En 2025 el tribunal ordenó remedios de conducta pero <b>rechazó partir la empresa</b>; Google apeló en enero de 2026 y el gobierno apeló por remedios más duros. Sigue sin resolverse en segunda instancia. <span class="etq">En apelación</span></li>
+  <li><span class="fecha">Noviembre 2025</span><b>FTC vs. Meta (antimonopolio)</b> — El juez Boasberg falló <b>a favor de Meta</b>: la FTC no probó que tuviera un monopolio, y la empresa <b>no tendrá que desprenderse</b> de Instagram ni WhatsApp. La FTC se dijo «profundamente decepcionada». <span class="etq">Ganó Meta</span></li>
+  <li><span class="fecha">2025</span><b>WhatsApp vs. NSO Group</b> — WhatsApp ganó el juicio contra la empresa del programa espía <b>Pegasus</b>, que en 2019 infectó unos 1.400 teléfonos de periodistas y activistas sin un solo clic. <span class="etq">Ganó WhatsApp</span></li>
+  <li><span class="fecha">Marzo 2026</span><b>Caso K.G.M. (Los Ángeles)</b> — Un jurado halló responsables a Meta y Google en una demanda individual por adicción de una adolescente. Meta acordó pagar US$ 6 millones; es uno de unos 1.500 casos similares. <span class="etq">Condena / acuerdo</span></li>
+  <li><span class="fecha">Agosto–octubre 2026</span><b>29 estados vs. Meta (salud mental)</b> — Juicio federal en Oakland: los estados acusan a Meta de diseñar Instagram y Facebook para generar adicción en menores y ocultar los riesgos. Nuevo México logró que aportara US$ 567 millones a un fondo de salud mental juvenil. <span class="etq">En juicio</span></li>
+</ul>
+
+<div class="tarjeta">
+  <h3 class="sans">Las cifras de dinero en juego (millones de dólares)</h3>
+  <div class="grafico" id="g-multas"></div>
+  <details class="tabla"><summary>Ver los números</summary><div class="grafico"><table class="datos" id="t-multas"></table></div></details>
+  <p class="nota">Fuente: FTC, tribunales de EE. UU. y prensa (2019–2026). · No son comparables entre sí: una es multa regulatoria, otra un fondo estatal y otra un acuerdo por un caso individual. Muestran el orden de magnitud de cada vía.</p>
+</div>
+
+<p class="pregunta">Los derechos</p>
+<h2>El avasallamiento, punto por punto</h2>
+<p>La concentración no sólo molesta: roza derechos concretos, y organismos de peso lo vienen diciendo.</p>
+<ul class="lista">
+  <li><b>Privacidad.</b> Amnistía: el modelo es «incompatible» con ella. No se trata de que acepten tus términos, sino de que casi no hay alternativa real para no aceptarlos.</li>
+  <li><b>Libertad de expresión y acceso a la información.</b> El algoritmo decide qué ves y qué no, sin que nadie lo haya votado ni pueda auditarlo.</li>
+  <li><b>Salud.</b> Los propios estudios de Instagram y 29 estados en juicio apuntan al daño a la salud mental de menores.</li>
+  <li><b>Vida e integridad.</b> El caso rohingyá muestra el extremo: un algoritmo de interacción amplificando odio hasta la violencia masiva.</li>
+  <li><b>Autonomía y democracia.</b> Zuboff lo resume como «medios de modificación del comportamiento» a escala, que erosionan la capacidad de decidir por uno mismo.</li>
+</ul>
+<p class="ojo">Y el agravante que lo vuelve asfixiante: <b>cada vez hay menos lugar a donde ir</b>. No podés no tener celular, no podés salir de WhatsApp porque está toda la gente, el banco te obliga a su app. La infraestructura se volvió <b>obligatoria</b>. Salir ya no es cambiar de app: es quedar afuera de la sociedad.</p>
+
+<p class="pregunta">El fondo del asunto</p>
+<h2>La última llave</h2>
+<p>¿Se puede arreglar con tecnología? En parte. La idea cypherpunk —en vez de confiar en que una empresa se porte bien, volver la protección un <b>hecho matemático</b>— resuelve una capa entera:</p>
+<ul class="lista">
+  <li><b>El notario sí se puede descentralizar.</b> Un registro de quién es dueño de qué, o de qué está robado, puede vivir en una cadena pública (como Bitcoin) en vez de en los servidores de Google. Nadie borra tu denuncia porque le conviene; la lista es auditable y sin dueño. Ahí la matemática le gana a la empresa.</li>
+  <li><b>Pero el nacimiento necesita un testigo.</b> Un bitcoin nace minándose: un acto matemático que la red comprueba. Un celular nace en una fábrica: un acto físico que <i>alguien</i> jura. La cadena anota ese juramento con fidelidad, pero no puede comprobar que el hardware sea genuino. Es el <i>problema del oráculo</i>: en cuanto el sistema toca el mundo físico, reaparece la confianza.</li>
+  <li><b>Y la obediencia necesita un portero.</b> Para que un celular robado no sirva, el aparato tiene que estar <b>obligado por hardware</b> a obedecer el candado (arranque verificado, bootloader bloqueado). Que es, exactamente, lo que te impide instalar un sistema libre.</li>
+</ul>
+<p>Ese es el nudo: <b>el mismo mecanismo que te protege del ladrón te encadena al fabricante</b>. Se ve clarísimo en el <i>emparejamiento de partes</i> (serialización): Apple casa cada pieza —pantalla, batería, cámara— con la placa. Una pieza robada no funciona en otro equipo… y una pieza genuina de repuesto tampoco, salvo que el fabricante la bendiga. Es anti-robo y, a la vez, el fin de la reparación independiente. En 2024, <b>Oregon</b> fue el primer estado en <b>prohibir el emparejamiento de partes</b> por ley de Derecho a Reparar; Apple se opuso alegando «seguridad». <span class="etq">Documentado</span></p>
+<p class="ojo">La pregunta nunca es <i>si se puede</i>. Es <b>quién se queda con la última llave</b>: la que revoca, la que bloquea, la que decide qué podés instalar. La criptografía no abole el poder; lo muda al que tiene las claves. Y un sistema sin confianza es también un sistema <b>sin misericordia</b>: perdés tus palabras semilla y no hay mostrador que te atienda.</p>
+
+<p class="pregunta">Qué hacer</p>
+<h2>El software libre: necesario, pero no alcanza</h2>
+<p>La salida de fondo es la misma consigna cypherpunk: <b>«no confíes, verificá»</b>. No tenés que creerle a una empresa, ni a un ladrón, ni a un algoritmo, si podés <b>ver y controlar</b> lo que corre en tu aparato. Por eso el <b>software abierto, auditable y libre</b> es el punto de partida obligado. Pero es el piso, no el techo. Código auditable no vale nada si:</p>
+<ul class="lista">
+  <li>el <b>hardware</b> que lo corre es cerrado y no podés verificar qué se ejecuta de verdad;</li>
+  <li>no tenés la <b>libertad de instalarlo</b> (bootloader bloqueado) ni de <b>repararlo</b> (partes serializadas);</li>
+  <li>y, sobre todo, si <b>nadie más lo usa</b>: GrapheneOS es abierto, auditable y gratis, y casi nadie lo corre. De nada sirve la mejor cerradura si estás solo del otro lado de la puerta.</li>
+</ul>
+<p>Software libre tiene que venir con <b>hardware libre</b>, <b>derecho a reparar e instalar</b> y <b>adopción</b> —masa crítica, red—. Las tres últimas no se ganan con código: se ganan con <b>ley y con cultura</b>. La matemática da las herramientas; el mundo físico y social decide quién las usa.</p>
+<p class="ojo">Este mismo informe es un ejemplo de la consigna. Cada fuente que se cita acá se <b>archiva y se sella en la blockchain de Bitcoin</b> con OpenTimestamps: no te pedimos que creas que estas notas existían hoy; te damos <a href="#verificar">cómo <b>verificarlo</b></a>. Arrancarle el monopolio del registro a quien lo usaría para olvidar.</p>
+
+
+
+<!-- VERIFICACION:inicio (generado por armar_verificacion.py) -->
+<p class="pregunta">Para el lector que no nos cree</p>
+<h2 id="verificar">¿Cómo sabés que las fuentes son esas y que existían ese día?</h2>
+<p>No te pedimos confianza. Te damos tres cosas que podés comprobar solo, sin pedirnos nada y sin depender de nosotros.</p>
+
+<p><b>1. Una copia exacta de cada nota y su huella.</b> El 28 de noviembre de 2026, entre las 09:17 y las 09:27 (hora UTC), bajamos cada página citada tal como la entregaba el sitio y le calculamos su <b>huella SHA256</b>: 64 letras y números que salen del contenido. Si cambia una sola coma, la huella es otra, y no hay forma conocida de fabricar otro archivo con la misma huella. Las huellas están en la tabla de abajo, junto a la copia de cada nota.</p>
+
+<p><b>2. Un sello en la blockchain de Bitcoin.</b> Mandamos <b>solo las huellas</b> (no las notas) a OpenTimestamps, un servicio público y gratuito. OpenTimestamps junta miles de huellas y las resume en una sola, que queda grabada en una transacción de Bitcoin. Las de este informe quedaron en el <b>bloque 977.921</b>, minado el <b>28/11/2026 09:40 UTC</b>. Ese bloque está copiado en decenas de miles de computadoras del mundo y no se puede cambiar. El archivo <code>.ots</code> de cada nota es el recibo: el camino de cálculos que va de la huella de la nota hasta ese bloque. <span class="etq">Probado</span></p>
+
+<p><b>3. Un testigo que no somos nosotros.</b> En el mismo momento le pedimos a la <b>Wayback Machine</b> de archive.org, una biblioteca digital sin relación con este proyecto, que guardara su propia copia de cada página. Las capturó con menos de un minuto de diferencia con nuestra descarga: el enlace está en la última columna.</p>
+
+<div class="tarjeta">
+  <h3 class="sans">La línea de tiempo del 28/11/2026 (hora UTC)</h3>
+  <div class="grafico" id="g-sello"></div>
+  <p class="nota">Puntos: la hora en que se bajó cada fuente (según <code>indice.csv</code>). Barra: el bloque 977.921 de Bitcoin, que contiene el sello de todas (dato de blockstream.info). · Cada captura de la Wayback Machine es de menos de un minuto antes de nuestra descarga.</p>
+</div>
+
+<h3 class="sans">Qué te demuestra y qué no</h3>
+<ul class="lista">
+  <li><b>Sí demuestra</b> que cada copia existía, idéntica byte por byte, antes de las 09:40 UTC del 28/11/2026. Ni nosotros podemos cambiarle la fecha ni el contenido sin que el sello deje de coincidir.</li>
+  <li><b>No demuestra por sí solo</b> que el sitio mostraba eso. En teoría podríamos haber editado una copia antes de sellarla. Para eso está el testigo: compará nuestra copia con la captura de la Wayback de ese momento. Si alguien la alteró, se nota.</li>
+  <li><b>No demuestra</b> que lo que dice la nota sea verdad, ni que nuestra lectura sea la correcta. Eso lo juzgás leyendo la fuente. El sello solo garantiza que no te cambiamos la fuente.</li>
+  <li>Si mañana un medio borra o corrige una nota, esto sirve para mostrar qué decía y desde cuándo.</li>
+</ul>
+
+<h3 class="sans">Cómo verificarlo vos</h3>
+<p><b>Desde el navegador, sin instalar nada:</b></p>
+<ol class="lista">
+  <li>En la tabla, tocá <b>copia</b> y <b>sello</b> de una fuente: se bajan los dos archivos. No uses «Guardar página como» del navegador, porque reescribe el archivo y la huella cambia.</li>
+  <li>Entrá en <a href="https://opentimestamps.org">opentimestamps.org</a> y arrastrá primero el <code>.ots</code> y después la copia. El cálculo se hace en tu computadora: la nota no se manda a ningún lado.</li>
+  <li>Tiene que responder que el archivo está sellado en el <b>bloque 977921</b> de Bitcoin, el 28/11/2026.</li>
+</ol>
+<p><b>Desde la consola, sin confiar tampoco en opentimestamps.org:</b> <a href="fuentes/verificar_sello.py" download>verificar_sello.py</a> recalcula la huella, recorre el sello paso a paso hasta la raíz de Merkle del bloque y la compara con lo que publican dos exploradores de Bitcoin independientes (blockstream.info y mempool.space). Solo les pide el número de bloque.</p>
+<pre class="cmd">pip install opentimestamps
+python3 verificar_sello.py &lt;archivo&gt;.html      # con el .ots al lado
+sha256sum &lt;archivo&gt;.html                       # tiene que dar la huella de la tabla</pre>
+<p>Si tenés un nodo de Bitcoin propio, también podés usar el cliente oficial: <code>ots verify &lt;archivo&gt;.html.ots</code>.</p>
+
+<div class="tarjeta">
+  <h3 class="sans">Las 11 fuentes selladas</h3>
+  <div class="grafico"><table class="datos verif">
+  <tr><th>Fuente (original)</th><th>Bajada (UTC)</th><th>Huella SHA256</th><th>Archivos</th><th>Wayback</th></tr>
+    <tr><td><a href="https://www.infobip.com/blog/whatsapp-statistics-2025-global-usage-market-overview">Infobip — usuarios de WhatsApp</a></td><td>09:17</td><td><code class="huella">e5d6b64facf13be1db0bed3437f55d111e03a9df4170e3702883217c73f5ae2d</code></td><td><a href="fuentes/20261128_infobip.com_blog-whatsapp-statistics-2025-global-usage-market-overview.html" download>copia</a> · <a href="fuentes/20261128_infobip.com_blog-whatsapp-statistics-2025-global-usage-market-overview.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128091633/https://www.infobip.com/blog/whatsapp-statistics">09:16</a></td></tr>
+  <tr><td><a href="https://datareportal.com/reports/digital-2026-argentina/">DataReportal — Digital 2026 Argentina</a></td><td>09:18</td><td><code class="huella">a370c5e62162742fdc5c58de11818c5cc9f599a024a591c30247380d1a3354af</code></td><td><a href="fuentes/20261128_datareportal.com_reports-digital-2026-argentina.html" download>copia</a> · <a href="fuentes/20261128_datareportal.com_reports-digital-2026-argentina.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128091706/https://datareportal.com/reports/digital-2026-argentina/">09:17</a></td></tr>
+  <tr><td><a href="https://news.harvard.edu/gazette/story/2019/03/harvard-professor-says-surveillance-capitalism-is-undermining-democracy/">Harvard Gazette — Zuboff</a></td><td>09:19</td><td><code class="huella">7440e6c58343a6050ca366872684f309449d39235a429abf8ad38a289a9f5a0c</code></td><td><a href="fuentes/20261128_news.harvard.edu_gazette-story-2019-03-harvard-professor-says-surveillance-capitalism-is-undermin.html" download>copia</a> · <a href="fuentes/20261128_news.harvard.edu_gazette-story-2019-03-harvard-professor-says-surveillance-capitalism-is-undermin.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128091849/https://news.harvard.edu/gazette/story/2019/03/harvard-professor-says-surveillance-capitalism-is-undermining-democracy/">09:18</a></td></tr>
+  <tr><td><a href="https://www.amnesty.org/en/latest/news/2019/11/google-facebook-surveillance-privacy/">Amnistía — Surveillance Giants (2019)</a></td><td>09:20</td><td><code class="huella">838b37f2f41417f5f704b101fc0c34ac3d8d05e34ed32bdf152458aa315ef79b</code></td><td><a href="fuentes/20261128_amnesty.org_en-latest-news-2019-11-google-facebook-surveillance-privacy.html" download>copia</a> · <a href="fuentes/20261128_amnesty.org_en-latest-news-2019-11-google-facebook-surveillance-privacy.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128091917/https://www.amnesty.org/en/latest/press-release/2019/11/google-facebook-surveillance-privacy/">09:19</a></td></tr>
+  <tr><td><a href="https://www.amnesty.org/en/latest/news/2022/09/myanmar-facebooks-systems-promoted-violence-against-rohingya-meta-owes-reparations-new-report/">Amnistía — Myanmar / rohingyá (2022)</a></td><td>09:20</td><td><code class="huella">591d4e4560f172cbaf79994931a2ddd10026e02235ef970c58e11649c1187f0e</code></td><td><a href="fuentes/20261128_amnesty.org_en-latest-news-2022-09-myanmar-facebooks-systems-promoted-violence-against-rohin.html" download>copia</a> · <a href="fuentes/20261128_amnesty.org_en-latest-news-2022-09-myanmar-facebooks-systems-promoted-violence-against-rohin.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128091949/https://www.amnesty.org/en/latest/news/2022/09/myanmar-facebooks-systems-promoted-violence-against-rohingya-meta-owes-reparations-new-report/">09:19</a></td></tr>
+  <tr><td><a href="https://www.npr.org/2021/10/05/1043207218/whistleblower-to-congress-facebook-products-harm-children-and-weaken-democracy">NPR — Haugen en el Senado (2021)</a></td><td>09:21</td><td><code class="huella">f930d514f914690e7a82d065315219d72f02ac11babd0f25ee60678fb0f4b1ad</code></td><td><a href="fuentes/20261128_npr.org_2021-10-05-1043207218-whistleblower-to-congress-facebook-products-harm-children.html" download>copia</a> · <a href="fuentes/20261128_npr.org_2021-10-05-1043207218-whistleblower-to-congress-facebook-products-harm-children.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128092027/https://www.npr.org/2021/10/05/1043207218/whistleblower-to-congress-facebook-products-harm-children-and-weaken-democracy">09:20</a></td></tr>
+  <tr><td><a href="https://www.infobae.com/america/agencias/2026/10/30/meta-acuerda-resolver-una-demanda-por-efectos-de-instagram-en-la-salud-mental-de-una-joven/">Infobae — 29 estados vs. Meta (2026)</a></td><td>09:22</td><td><code class="huella">3ff003c700784f825369783cd3221607dae453c293a59b383457583b0b6455e7</code></td><td><a href="fuentes/20261128_infobae.com_america-agencias-2026-10-30-meta-acuerda-resolver-una-demanda-por-efectos-de-ins.html" download>copia</a> · <a href="fuentes/20261128_infobae.com_america-agencias-2026-10-30-meta-acuerda-resolver-una-demanda-por-efectos-de-ins.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128092136/https://www.infobae.com/america/agencias/2026/10/30/meta-acuerda-resolver-una-demanda-por-efectos-de-instagram-en-la-salud-mental-de-una-joven/">09:21</a></td></tr>
+  <tr><td><a href="https://www.npr.org/2025/11/18/nx-s1-5612785/meta-beats-ftc-case-wont-have-to-spin-off-whatsapp-instagram">NPR — FTC vs. Meta (2025)</a></td><td>09:23</td><td><code class="huella">2e32aac0e08937c6f8a02615aa08d5f43352c5bd3287e3cfea4c3a790bb5d201</code></td><td><a href="fuentes/20261128_npr.org_2025-11-18-nx-s1-5612785-meta-beats-ftc-case-wont-have-to-spin-off-whatsapp-inst.html" download>copia</a> · <a href="fuentes/20261128_npr.org_2025-11-18-nx-s1-5612785-meta-beats-ftc-case-wont-have-to-spin-off-whatsapp-inst.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128092227/https://www.npr.org/2025/11/18/nx-s1-5612785/meta-beats-ftc-case-wont-have-to-spin-off-whatsapp-instagram">09:22</a></td></tr>
+  <tr><td><a href="https://www.macrumors.com/2024/03/28/oregon-right-to-repair-law/">MacRumors — Oregon, derecho a reparar</a></td><td>09:24</td><td><code class="huella">962ffed0a6177d081de3ac346d025ba3c5e3f847cd6d3c67ad0e1215c233802b</code></td><td><a href="fuentes/20261128_macrumors.com_2024-03-28-oregon-right-to-repair-law.html" download>copia</a> · <a href="fuentes/20261128_macrumors.com_2024-03-28-oregon-right-to-repair-law.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128092347/https://www.macrumors.com/2024/03/28/oregon-right-to-repair-law/">09:23</a></td></tr>
+  <tr><td><a href="https://www.pbs.org/newshour/nation/ftc-fines-facebook-5-billion-for-privacy-violations-adds-oversight">PBS — multa de la FTC a Facebook</a></td><td>09:26</td><td><code class="huella">33e2c30212d0f97653545d67afd14bf3be7d558017eb0f0ea03d1bbd25937c83</code></td><td><a href="fuentes/20261128_pbs.org_newshour-nation-ftc-fines-facebook-5-billion-for-privacy-violations-adds-oversig.html" download>copia</a> · <a href="fuentes/20261128_pbs.org_newshour-nation-ftc-fines-facebook-5-billion-for-privacy-violations-adds-oversig.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128092534/https://www.pbs.org/newshour/nation/ftc-fines-facebook-5-billion-for-privacy-violations-adds-oversight">09:25</a></td></tr>
+  <tr><td><a href="https://www.pymnts.com/cpi-posts/us-justice-department-states-challenge-google-antitrust-remedies-in-appeal/">PYMNTS — apelación vs. Google</a></td><td>09:27</td><td><code class="huella">1049a142c3650f3786580b3bb48a7592d8c8761f82b9cde39414dd707f1fdf40</code></td><td><a href="fuentes/20261128_pymnts.com_cpi-posts-us-justice-department-states-challenge-google-antitrust-remedies-in-ap.html" download>copia</a> · <a href="fuentes/20261128_pymnts.com_cpi-posts-us-justice-department-states-challenge-google-antitrust-remedies-in-ap.html.ots" download>sello</a></td><td><a href="https://web.archive.org/web/20261128092609/https://www.pymnts.com/cpi-posts/us-justice-department-states-challenge-google-antitrust-remedies-in-appeal/">09:26</a></td></tr>
+  </table></div>
+  <p class="nota">Todo junto, en una planilla: <a href="fuentes/indice.csv" download>indice.csv</a>. · Las copias se publican solo para que puedas verificarlas. Los derechos son de cada medio: leé siempre la nota en el sitio original.</p>
+</div>
+<!-- VERIFICACION:fin -->
+
+<p class="pie">
+<b>Certezas:</b> <b>Probado</b> = hay fallo o acto oficial. <b>Documentado</b> = hay documento o informe público. <b>Afirmado</b> = es la conclusión de un organismo, no una sentencia.<br><br>
+<b>Fuentes principales</b> (archivadas y selladas con OpenTimestamps):<br>
+• Usuarios y alcance: <a href="https://www.infobip.com/blog/whatsapp-statistics-2025-global-usage-market-overview">Infobip</a>, <a href="https://datareportal.com/reports/digital-2026-argentina/">DataReportal — Digital 2026 Argentina</a>.<br>
+• Capitalismo de vigilancia: <a href="https://news.harvard.edu/gazette/story/2019/03/harvard-professor-says-surveillance-capitalism-is-undermining-democracy/">Harvard Gazette — Shoshana Zuboff</a>.<br>
+• Amnistía Internacional: <a href="https://www.amnesty.org/en/latest/news/2019/11/google-facebook-surveillance-privacy/">Surveillance Giants (2019)</a> · <a href="https://www.amnesty.org/en/latest/news/2022/09/myanmar-facebooks-systems-promoted-violence-against-rohingya-meta-owes-reparations-new-report/">Myanmar / rohingyá (2022)</a>.<br>
+• Frances Haugen / Facebook Files: <a href="https://www.npr.org/2021/10/05/1043207218/whistleblower-to-congress-facebook-products-harm-children-and-weaken-democracy">NPR — testimonio en el Senado (2021)</a>.<br>
+• Cambridge Analytica: <a href="https://www.pbs.org/newshour/nation/ftc-fines-facebook-5-billion-for-privacy-violations-adds-oversight">PBS NewsHour — la FTC multa a Facebook con US$ 5.000 millones</a>.<br>
+• Juicio de 29 estados vs. Meta: <a href="https://www.infobae.com/america/agencias/2026/10/30/meta-acuerda-resolver-una-demanda-por-efectos-de-instagram-en-la-salud-mental-de-una-joven/">Infobae (2026)</a>.<br>
+• FTC vs. Meta (antimonopolio): <a href="https://www.npr.org/2025/11/18/nx-s1-5612785/meta-beats-ftc-case-wont-have-to-spin-off-whatsapp-instagram">NPR (nov. 2025)</a>.<br>
+• EE. UU. vs. Google: <a href="https://www.pymnts.com/cpi-posts/us-justice-department-states-challenge-google-antitrust-remedies-in-appeal/">PYMNTS — el gobierno y los estados apelan los remedios (2026)</a>.<br>
+• Derecho a reparar / partes: <a href="https://www.macrumors.com/2024/03/28/oregon-right-to-repair-law/">Oregon prohíbe el emparejamiento de partes (2024)</a>.<br><br>
+Cada página citada se descargó y se selló con OpenTimestamps en la blockchain de Bitcoin; el sello permite verificar de forma independiente la fecha y el contenido exacto que se consultó.
+</p>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+/* ===== Gráficos de la serie: SVG a mano, sin bibliotecas. Colores siempre con var(--…) ===== */
+const NS = "http://www.w3.org/2000/svg";
+const tip = document.getElementById("tip");
+function el(tag, attrs, padre) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (padre) padre.appendChild(e);
+  return e;
+}
+function texto(padre, x, y, t, attrs) {
+  const e = el("text", Object.assign({x, y, "font-size": 12, fill: "var(--texto2)"}, attrs || {}), padre);
+  e.textContent = t; return e;
+}
+function conTip(nodo, html) {
+  nodo.addEventListener("mousemove", ev => {
+    tip.innerHTML = html; tip.hidden = false;
+    tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
+    tip.style.top = (ev.clientY + 14) + "px";
+  });
+  nodo.addEventListener("mouseleave", () => tip.hidden = true);
+}
+const fmt = (v, d) => v.toLocaleString("es-AR", {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0}).replace("-", "−");
+const SERIE = i => `var(--s${(i % 5) + 1})`;
+function lienzo(id, W, H, titulo) {
+  return el("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": titulo}, document.getElementById(id));
+}
+function pasoLindo(max, n) {
+  const bruto = max / (n || 5), p = Math.pow(10, Math.floor(Math.log10(bruto)));
+  return [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= bruto);
+}
+
+/* Barras horizontales, ordenadas de mayor a menor salvo o.orden=false. filas = [{nombre, valor, color?}] */
+function barras(id, filas, o) {
+  o = o || {};
+  if (o.orden !== false) filas = [...filas].sort((a, b) => b.valor - a.valor);
+  const W = 640, alto = 34, iz = o.iz || 200, de = 80, ar = 6, H = ar + filas.length * alto + 24;
+  const svg = lienzo(id, W, H, o.titulo || "");
+  const min = Math.min(0, ...filas.map(f => f.valor)), max = o.max || Math.max(...filas.map(f => f.valor));
+  const paso = o.paso || pasoLindo(max - min), tope = Math.ceil(max / paso) * paso, piso = Math.floor(min / paso) * paso;
+  const X = v => iz + (v - piso) / (tope - piso) * (W - iz - de);
+  for (let v = piso; v <= tope + 1e-9; v += paso) {
+    el("line", {x1: X(v), x2: X(v), y1: ar, y2: H - 22, stroke: v === 0 ? "var(--texto3)" : "var(--grilla)"}, svg);
+    texto(svg, X(v), H - 6, fmt(v) + (o.sufijo || ""), {"text-anchor": "middle"});
+  }
+  filas.forEach((f, i) => {
+    const y = ar + i * alto, a = Math.min(X(0), X(f.valor)), b = Math.max(X(0), X(f.valor));
+    texto(svg, iz - 8, y + alto / 2 + 4, f.nombre, {"text-anchor": "end", fill: "var(--texto)"});
+    const r = el("rect", {x: a, y: y + 7, width: Math.max(b - a, 1), height: alto - 14, rx: 3, fill: f.color || "var(--marca)"}, svg);
+    conTip(r, `${f.nombre}<br><b>${fmt(f.valor, o.dec) + (o.sufijo || "")}</b>`);
+    texto(svg, f.valor < 0 ? a - 6 : b + 6, y + alto / 2 + 4, fmt(f.valor, o.dec) + (o.sufijo || ""),
+      {"text-anchor": f.valor < 0 ? "end" : "start", fill: "var(--texto)", "font-weight": 600});
+  });
+  if (o.tabla) tabla(o.tabla, ["", o.columna || "Valor"], filas.map(f => [f.nombre, fmt(f.valor, o.dec) + (o.sufijo || "")]));
+}
+
+/* Tabla de apoyo (dentro de <details class="tabla">), nunca en lugar del gráfico */
+function tabla(id, cab, filas) {
+  const t = document.getElementById(id);
+  t.innerHTML = "<tr>" + cab.map(c => `<th>${c}</th>`).join("") + "</tr>" +
+    filas.map(f => "<tr>" + f.map(c => `<td>${c}</td>`).join("") + "</tr>").join("");
+}
+
+/* ===== Datos ===== */
+barras("g-haugen", [
+  {nombre: "Contribuye a trastornos alimentarios", valor: 17},
+  {nombre: "Empeora pensamientos suicidas", valor: 13.5}
+], {titulo: "Instagram según sus usuarias adolescentes", sufijo: " %", dec: 1, iz: 250, color: "var(--s3)", orden: false});
+/* color fijo rojo para ambas */
+document.querySelectorAll("#g-haugen rect").forEach(r => r.setAttribute("fill", "var(--s3)"));
+
+barras("g-multas", [
+  {nombre: "Multa FTC a Facebook (2019)", valor: 5000},
+  {nombre: "Fondo salud mental, N. México (2026)", valor: 567},
+  {nombre: "Acuerdo caso individual, L. Ángeles (2026)", valor: 6}
+], {titulo: "Dinero en juego", sufijo: " M", iz: 245, tabla: "t-multas", columna: "Millones de US$"});
+</script>
+
+<script>
+/* Regla de la serie: todo enlace abre en una pestaña nueva */
+document.querySelectorAll('a[href]').forEach(a => {
+  if (!a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+});
+/* VERIFICACION:js — línea de tiempo de descargas y bloque */
+(function () {
+  const H = [["09:17:12", "Infobip — usuarios de WhatsApp"], ["09:18:07", "DataReportal — Digital 2026 Argentina"], ["09:19:50", "Harvard Gazette — Zuboff"], ["09:20:20", "Amnistía — Surveillance Giants (2019)"], ["09:20:49", "Amnistía — Myanmar / rohingyá (2022)"], ["09:21:24", "NPR — Haugen en el Senado (2021)"], ["09:22:34", "Infobae — 29 estados vs. Meta (2026)"], ["09:23:09", "NPR — FTC vs. Meta (2025)"], ["09:24:18", "MacRumors — Oregon, derecho a reparar"], ["09:26:29", "PBS — multa de la FTC a Facebook"], ["09:27:11", "PYMNTS — apelación vs. Google"]], BLOQUE = "977.921", B = 9 * 60 + 40;
+  const W = 640, alto = 150, iz = 20, de = 20, svg = lienzo("g-sello", W, alto, "Horas de descarga y del bloque de Bitcoin");
+  const min = 9 * 60 + 10, max = 9 * 60 + 45, X = m => iz + (m - min) / (max - min) * (W - iz - de);
+  const aMin = s => { const [h, m, ss] = s.split(":").map(Number); return h * 60 + m + ss / 60; };
+  for (let m = min; m <= max; m += 5) {
+    el("line", {x1: X(m), x2: X(m), y1: 20, y2: alto - 28, stroke: "var(--grilla)"}, svg);
+    texto(svg, X(m), alto - 10, `09:${String(m - 540).padStart(2, "0")}`, {"text-anchor": "middle"});
+  }
+  H.forEach(([h, n], i) => {
+    const c = el("circle", {cx: X(aMin(h)), cy: 40 + (i % 4) * 18, r: 6, fill: "var(--s2)"}, svg);
+    conTip(c, `${n}<br>bajada a las <b>${h.slice(0, 5)}</b> UTC`);
+  });
+  texto(svg, X(aMin(H[0][0])), 16, "descarga de las fuentes", {fill: "var(--texto)"});
+  const r = el("rect", {x: X(B) - 3, y: 20, width: 6, height: alto - 48, fill: "var(--marca)"}, svg);
+  conTip(r, `Bloque ${BLOQUE} de Bitcoin<br>minado a las <b>09:40</b> UTC`);
+  texto(svg, X(B) - 8, 16, `bloque ${BLOQUE}`, {"text-anchor": "end", fill: "var(--texto)", "font-weight": 600});
+})();
+</script>
+</body>
+</html>
