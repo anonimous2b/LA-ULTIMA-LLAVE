@@ -95,7 +95,7 @@ def main(archivo):
     print(f"   Resultado final = raíz de Merkle que debería tener el bloque {at.height}:\n   {raiz_explorador}")
 
     print(f"\n4) Lo que dicen del bloque {at.height} dos exploradores públicos independientes:")
-    ok = True
+    ok, respondieron = True, 0
     for nombre, base in EXPLORADORES.items():
         try:
             h = pedir(f"{base}/block-height/{at.height}")
@@ -105,9 +105,13 @@ def main(archivo):
             continue
         fecha = datetime.datetime.fromtimestamp(b["timestamp"], datetime.timezone.utc)
         igual = b["merkle_root"] == raiz_explorador
+        respondieron += 1
         ok &= igual
         print(f"   {nombre:17s} raíz {b['merkle_root'][:24]}…  {'COINCIDE' if igual else 'NO COINCIDE'}"
               f"   minado {fecha:%d/%m/%Y %H:%M} UTC")
+    if not respondieron:
+        print("\nConclusión: no respondió ningún explorador; no se pudo comparar. Probá de nuevo más tarde.")
+        return 1
     print("\nConclusión: " + ("el archivo existía, idéntico byte por byte, antes de que se minara ese bloque."
                               if ok else "la verificación NO pasó."))
     return 0 if ok else 1
